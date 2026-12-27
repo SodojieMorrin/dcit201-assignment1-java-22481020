@@ -29,4 +29,23 @@ public boolean deposit(double amount) {
         transactionCount++;
         return true;
     }
+
+public boolean withdraw(double amount, String pin) {
+        if (!this.pin.equals(pin)) {
+            return false;
+        }
+        if (amount <= 0) {
+            return false;
+        }
+        if (amount > balance) {
+            return false;
+        }
+        if (withdrawnToday + amount > DAILY_LIMIT) {
+            return false;
+        }
+        balance = balance - amount;
+        withdrawnToday = withdrawnToday + amount;
+        transactionCount++;
+        return true;
+    }
 }
