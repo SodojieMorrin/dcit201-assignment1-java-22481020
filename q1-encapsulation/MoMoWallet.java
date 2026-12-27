@@ -59,4 +59,15 @@ public boolean transfer(MoMoWallet to, double amount, String pin) {
         to.deposit(amount);
         return true;
     }
+
+public boolean changePin(String oldPin, String newPin) {
+        if (!pin.equals(oldPin)) {
+            return false;
+        }
+        if (newPin == null || !newPin.matches("\\d{4}")) {
+            return false;
+        }
+        pin = newPin;
+        return true;
+    }
 }
