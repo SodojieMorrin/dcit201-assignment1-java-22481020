@@ -87,7 +87,7 @@ public String getOwnerName() {
     }
 
     public String getMaskedPhone() {
-        return phoneNumber.substring(0, 3) + "**" + phoneNumber.substring(7);
+        return phoneNumber.substring(0, 3) + "****" + phoneNumber.substring(7);
     }
 
     @Override
