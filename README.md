@@ -104,3 +104,35 @@ Kwame Mensah is on a fixed amount.
 
 
 Answer: The two overloaded calculateBonus methods show compile-time polymorphism. The overridden calculatePay() and getRole() methods show run-time polymorphism. Each employee prints the correct role because Java uses the actual object's method at run time, even though the array type is Employee[].
+
+## Question 4: Abstraction
+
+How to run (inside q4-abstraction):
+
+    javac *.java
+    java NotificationTest
+
+Output:
+
+
+SMS to 0241234567: Lectures start on Monday. (GHS 0.05)
+Email to ama@st.ug.edu.gh: Your results are ready. (GHS 0.00)
+Push to tok_abc12345: Library closes at 9pm today. (GHS 0.00)
+FAILED: invalid recipient 12345
+SMS to 0559876543: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA... (GHS 0.10)
+Total cost: GHS 0.15
+SMS to 0241234567 scheduled for 2027-01-05 09:00
+Email to ama@st.ug.edu.gh scheduled for 2027-01-05 09:00
+SMS to 0559876543 scheduled for 2027-01-05 09:00
+
+
+Compiler error:
+
+
+NotificationTest.java:5: error: Notification is abstract; cannot be instantiated
+Notification n = new Notification("a", "b");
+             ^
+1 error
+
+
+Answer: Notification is abstract, so it cannot be created directly. It is an abstract class because all notifications share fields and the send() method. Schedulable is an interface because it is an extra ability that only SMS and email have.
